@@ -4,6 +4,8 @@ import org.axlab.inventory.constans.ExceptionConstans;
 import org.axlab.inventory.dtos.responses.GenericResponse;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.AccessDeniedException;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -38,14 +40,23 @@ public class ControllerAdvisor {
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
     }
 
-    @ExceptionHandler(Exception.class)
-    ResponseEntity<GenericResponse> handleGenericException(Exception e) {
+    @ExceptionHandler(AccessDeniedException.class)
+    public ResponseEntity<GenericResponse> handleAccessAuthenticationException(AccessDeniedException e) {
         e.printStackTrace();
         GenericResponse response = new GenericResponse();
+        response.setCode(String.valueOf(HttpStatus.UNAUTHORIZED.value()));
         response.setError(true);
-        response.setCode(String.valueOf(HttpStatus.BAD_REQUEST.value()));
-        response.setMessage(ExceptionConstans.GENERIC_ERROR);
-        response.setDescription(e.getMessage());
-        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
+        response.setDescription(ExceptionConstans.FORBIDDEN_ERROR);
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(response);
+    }
+
+    @ExceptionHandler(AuthenticationException.class)
+    public ResponseEntity<GenericResponse> handleAccessDeniedException(AccessDeniedException e) {
+        e.printStackTrace();
+        GenericResponse response = new GenericResponse();
+        response.setCode(String.valueOf(HttpStatus.FORBIDDEN.value()));
+        response.setError(true);
+        response.setDescription(ExceptionConstans.AUTHENTICATION_ERROR);
+        return ResponseEntity.status(HttpStatus.FORBIDDEN).body(response);
     }
 }

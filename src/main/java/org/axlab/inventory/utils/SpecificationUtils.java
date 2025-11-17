@@ -54,15 +54,6 @@ public class SpecificationUtils {
                     predicates.add(criteriaBuilder.equal(month, calendar.get(Calendar.MONTH) + 1));
                     predicates.add(criteriaBuilder.equal(day, calendar.get(Calendar.DAY_OF_MONTH)));
                 }
-            } else {
-                if (key.contains(".")) {
-                    String[] keyParts = key.split("\\.");
-                    if (keyParts.length >=2) {
-                        predicates.add(criteriaBuilder.equal(root.get(keyParts[0]).get(keyParts[1]), value));
-                    }
-                }else {
-                    predicates.add(criteriaBuilder.equal(root.get(key), value));
-                }
             }
         });
         return predicates;

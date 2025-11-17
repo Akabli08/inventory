@@ -52,7 +52,7 @@ public class FlightServiceImpl implements FlightService {
 
     @Override
     public FlightDto save(FlightDto flightDto) {
-        isFlightDtoValid(flightDto);
+        isSaveFlightRequestValid(flightDto);
 
         Flight flight = flightMapper.dtoToEntity(flightDto);
         flight.setId(UUID.randomUUID().toString());
@@ -62,6 +62,7 @@ public class FlightServiceImpl implements FlightService {
 
     @Override
     public FlightDto update(String id, FlightDto flightDto) {
+        isUpdateFlightRequestValid(flightDto);
         Flight existingFlight = fightRepository.findById(id)
                 .orElseThrow(() -> new CustomerException(ExceptionConstans.DATA_NOT_FOUND, HttpStatus.NOT_FOUND));
 
@@ -82,7 +83,7 @@ public class FlightServiceImpl implements FlightService {
         return response;
     }
 
-    private void isFlightDtoValid(FlightDto flightDto) {
+    private void isSaveFlightRequestValid(FlightDto flightDto) {
         // Functional validation logic
         if (
                 flightDto != null &&
@@ -94,6 +95,22 @@ public class FlightServiceImpl implements FlightService {
                 flightDto.getStartingDate() != null &&
                 flightDto.getLandingDate() != null &&
                 flightDto.getLandingDate().isAfter(flightDto.getStartingDate())
+        )
+            throw new CustomerException(ExceptionConstans.REQUEST_DATA_INVALID, HttpStatus.BAD_REQUEST);
+    }
+
+    private void isUpdateFlightRequestValid(FlightDto flightDto) {
+        // Functional validation logic
+        if (
+                flightDto != null &&
+                        StringUtils.hasText(flightDto.getFlightNumber()) &&
+                        flightDto.getFlightNumber().length() != 4 &&
+                        StringUtils.hasText(flightDto.getFlightIATACode()) &&
+                        StringUtils.hasText(flightDto.getAirportOriginCode()) &&
+                        StringUtils.hasText(flightDto.getAirportDestinationCode()) &&
+                        flightDto.getStartingDate() != null &&
+                        flightDto.getLandingDate() != null &&
+                        flightDto.getLandingDate().isAfter(flightDto.getStartingDate())
         )
             throw new CustomerException(ExceptionConstans.REQUEST_DATA_INVALID, HttpStatus.BAD_REQUEST);
     }

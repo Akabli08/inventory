@@ -23,12 +23,6 @@ si:
     oauth2:
       tokenAuthPrefix: Bearer
 
-    basicAuth:
-      enabled: true
-      username: root
-      password: root
-      authorities: ADMIN
-
     token:
       expirationSecTime: 3600
       authoritiesClaims: authorities

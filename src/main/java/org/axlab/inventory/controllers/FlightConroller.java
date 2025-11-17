@@ -108,7 +108,7 @@ public class FlightConroller {
                     description = "NOT FOUND"
             ),
     })
-    public ResponseEntity updateFlight(@PathVariable String id, @RequestBody FlightDto flightDto) {
+    public ResponseEntity updateFlight(@PathVariable("id") String id, @RequestBody FlightDto flightDto) {
         final FlightDto response = flightService.update(id, flightDto);
         return ResponseEntity.ok(response);
     }
@@ -136,7 +136,7 @@ public class FlightConroller {
             ),
     })
     @PreAuthorize("hasAnyAuthority('ADMIN')")
-    public ResponseEntity deleteFlight(@PathVariable String id) {
+    public ResponseEntity deleteFlight(@PathVariable("id") String id) {
         final GenericResponse response = flightService.deleteById(id);
         return ResponseEntity.ok(response);
     }

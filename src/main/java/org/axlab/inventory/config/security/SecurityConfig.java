@@ -10,6 +10,7 @@ import org.axlab.inventory.config.security.filters.JwtAuthFilter;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
@@ -29,6 +30,7 @@ import java.security.spec.X509EncodedKeySpec;
 import java.util.Base64;
 
 @Configuration
+@EnableMethodSecurity(prePostEnabled = true)
 public class SecurityConfig {
     @Value("${si.security.oauth2.authorizationHeader:Authorization}")
     private String authorizationHeader;
@@ -45,8 +47,9 @@ public class SecurityConfig {
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception{
+        String apiV1 = "/api/v1";
         String[] allowedPaths = {
-                "/auth/basic",
+                apiV1.concat("/auth/basic"),
                 "/actuator/**",
                 "/swagger-ui/**",
                 "/v3/api-docs/**"

@@ -9,4 +9,6 @@ public interface ExceptionConstans {
     String DATA_NOT_FOUND = "data.not.found";
     String DATA_ALREADY_EXIST = "data.already.exists";
     String REQUEST_DATA_INVALID = "request.data.invalid";
+    String FORBIDDEN_ERROR = "forbidden.error";
+    String AUTHENTICATION_ERROR = "forbidden.error";
 }
